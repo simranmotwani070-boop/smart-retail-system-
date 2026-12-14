@@ -1,0 +1,43 @@
+from django.urls import path
+
+from . import api_views, views
+
+
+urlpatterns = [
+    path("admin-login/", views.store_admin_login, name="store-admin-login"),
+    path("admin-logout/", views.store_admin_logout, name="store-admin-logout"),
+    path("", views.home, name="home"),
+    path("products/add/", views.product_create, name="product-create"),
+    path("products/<uuid:product_id>/edit/", views.product_update, name="product-update"),
+    path("products/<uuid:product_id>/delete/", views.product_delete, name="product-delete"),
+    path("orders/create/", views.stock_order_create, name="stock-order-create"),
+    path("orders/<uuid:order_id>/receive/", views.receive_stock, name="receive-stock"),
+    path("cart/add/", views.add_cart_item, name="cart-item-add"),
+    path("trolleys/<uuid:trolley_id>/checkout/", views.checkout, name="checkout"),
+    path("alerts/<uuid:alert_id>/resolve/", views.alert_resolve, name="alert-resolve"),
+    path("notifications/read/", views.notifications_mark_read, name="notifications-read"),
+    path("settings/save/", views.settings_save, name="settings-save"),
+    path("device-simulator/scan/", views.device_simulator_scan, name="device-simulator-scan"),
+    path("api/health/", api_views.health, name="api-health"),
+    path("api/system-status/", api_views.system_status, name="api-system-status"),
+    path("api/products/", api_views.products_api, name="api-products"),
+    path("api/products/rfid/<str:rfid_tag>/", api_views.product_by_rfid_api, name="api-product-rfid"),
+    path("api/trolleys/", api_views.trolleys_api, name="api-trolleys"),
+    path("api/trolleys/<uuid:trolley_id>/status/", api_views.trolley_status_api, name="api-trolley-status"),
+    path("api/cart-items/", api_views.cart_item_create_api, name="api-cart-item-create"),
+    path("api/cart-items/<uuid:item_id>/", api_views.cart_item_delete_api, name="api-cart-item-delete"),
+    path("api/verify-cart-item/", api_views.verify_cart_item_api, name="api-verify-cart-item"),
+    path("api/transactions/", api_views.transactions_api, name="api-transactions"),
+    path("api/stock-orders/", api_views.stock_orders_api, name="api-stock-orders"),
+    path("api/alerts/<uuid:alert_id>/resolve/", api_views.resolve_alert_api, name="api-alert-resolve"),
+    path("health/", api_views.health, name="legacy-health"),
+    path("system-status/", api_views.system_status, name="legacy-system-status"),
+    path("products/", api_views.products_api, name="legacy-products"),
+    path("products/rfid/<str:rfid_tag>/", api_views.product_by_rfid_api, name="legacy-product-rfid"),
+    path("trolleys/", api_views.trolleys_api, name="legacy-trolleys"),
+    path("cart-items/", api_views.cart_item_create_api, name="legacy-cart-items"),
+    path("cart-items/<uuid:item_id>/", api_views.cart_item_delete_api, name="legacy-cart-item-delete"),
+    path("verify-cart-item/", api_views.verify_cart_item_api, name="legacy-verify-cart-item"),
+    path("transactions/", api_views.transactions_api, name="legacy-transactions"),
+    path("stock-orders/", api_views.stock_orders_api, name="legacy-stock-orders"),
+]

@@ -1,0 +1,175 @@
+{% load static %}
+{% if not in_live_store %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop · {{ store_name }}</title>
+  <link rel="stylesheet" href="{% static 'App1/shopper.css' %}">
+</head>
+<body{% if embedded %} class="shopper-embedded"{% endif %}>
+  {% if not embedded %}
+  <header class="shop-header">
+    <a class="shop-brand" href="{% url 'shopper-home' %}">
+      <span class="brand-mark">SR</span>
+      <span><b>Smart Retail</b><small>Customer Trolley</small></span>
+    </a>
+    <div class="shop-header-status">
+      {% if trolley %}
+        <span class="status-dot"></span>
+        <span>{{ trolley.trolley_number }} · {{ trolley.get_status_display }}</span>
+      {% else %}
+        <span>{{ store_name }}</span>
+      {% endif %}
+    </div>
+    <a class="admin-link" href="{% url 'store-admin-login' %}">Store admin</a>
+  </header>
+  {% endif %}
+{% endif %}
+
+  <div class="shop-main">
+    <section class="shop-intro">
+      <div>
+        <p class="eyebrow">SMART RETAIL STORE</p>
+        <h1>Your shopping, made simple.</h1>
+        <p>Tap any product to add it to your trolley. Your cart updates as you shop.</p>
+      </div>
+      {% if not trolley %}
+        <form class="trolley-picker" method="post" action="{% url 'shopper-select-trolley' %}">
+          {% csrf_token %}
+          {% if in_live_store %}<input type="hidden" name="live_store" value="1">{% elif embedded %}<input type="hidden" name="embedded" value="1">{% endif %}
+          <label for="shop-trolley">Choose an available trolley</label>
+          <div>
+            <select id="shop-trolley" name="trolley_id" required>
+              <option value="" selected disabled>Select trolley</option>
+              {% for available_trolley in available_trolleys %}
+                <option value="{{ available_trolley.pk }}">{{ available_trolley.trolley_number }}</option>
+              {% endfor %}
+            </select>
+            <button type="submit" {% if not available_trolleys %}disabled{% endif %}>Start shopping</button>
+          </div>
+          {% if not available_trolleys %}<small>No available trolley right now. Please ask store staff.</small>{% endif %}
+        </form>
+      {% endif %}
+    </section>
+
+    {% if messages and not in_live_store %}
+      <div class="shop-messages" aria-live="polite">
+        {% for message in messages %}<p class="{{ message.tags }}">{{ message }}</p>{% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="shop-layout">
+      <section class="products-panel">
+        <div class="products-heading">
+          <div>
+            <h2>Available products</h2>
+            <p>{% if trolley %}Tap a product to add it to {{ trolley.trolley_number }}.{% else %}Choose a trolley to start adding products.{% endif %}</p>
+          </div>
+          <span class="item-count">{{ products|length }} items</span>
+        </div>
+
+        <form class="product-search" method="get" action="{% if in_live_store %}{% url 'home' %}{% else %}{% url 'shopper-home' %}{% endif %}">
+          {% if in_live_store %}<input type="hidden" name="page" value="live-store">{% elif embedded %}<input type="hidden" name="embedded" value="1">{% endif %}
+          <label class="sr-only" for="shop-search">Search products</label>
+          <input id="shop-search" type="search" name="q" value="{{ product_query }}" placeholder="Search products...">
+          <button type="submit">Search</button>
+          {% if product_query %}<a href="{% if in_live_store %}/?page=live-store{% else %}{% url 'shopper-home' %}{% if embedded %}?embedded=1{% endif %}{% endif %}">Clear</a>{% endif %}
+        </form>
+
+        <div class="product-grid">
+          {% for product in products %}
+            <article class="product-card">
+              <div class="product-icon" aria-hidden="true">🛒</div>
+              {% if product.category %}<span class="product-category">{{ product.category }}</span>{% endif %}
+              <h3>{{ product.name }}</h3>
+              <strong class="product-price">{{ currency_symbol }}{{ product.price|floatformat:2 }}</strong>
+              <small>{{ product.current_stock }} in stock</small>
+              {% if trolley %}
+                <form method="post" action="{% url 'shopper-add-item' product.pk %}">
+                  {% csrf_token %}
+                  {% if in_live_store %}<input type="hidden" name="live_store" value="1">{% elif embedded %}<input type="hidden" name="embedded" value="1">{% endif %}
+                  <button class="add-product" type="submit">＋ Add to trolley</button>
+                </form>
+              {% else %}
+                <button class="add-product" type="button" disabled>Choose trolley first</button>
+              {% endif %}
+            </article>
+          {% empty %}
+            <div class="empty-products">
+              {% if product_query %}No products match “{{ product_query }}”.{% else %}No in-stock products are available right now.{% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      </section>
+
+      <aside class="cart-panel">
+        <div class="cart-heading">
+          <div><h2>Your trolley</h2><p>{% if trolley %}{{ trolley.trolley_number }} · {{ cart_count }} item{{ cart_count|pluralize }}{% else %}Select a trolley to see its cart{% endif %}</p></div>
+          <span class="cart-icon" aria-hidden="true">🛒</span>
+        </div>
+
+        {% if trolley %}
+          <div class="cart-items">
+            {% for item in cart_items %}
+              <article class="cart-item">
+                <div class="cart-item-info">
+                  <b>{{ item.product.name }}</b>
+                  <small>{{ currency_symbol }}{{ item.product.price|floatformat:2 }} each</small>
+                </div>
+                <strong class="cart-line-total">{{ currency_symbol }}{{ item.line_total|floatformat:2 }}</strong>
+                <div class="cart-item-controls">
+                  <form method="post" action="{% url 'shopper-update-cart-item' item.pk %}">
+                    {% csrf_token %}
+                    {% if in_live_store %}<input type="hidden" name="live_store" value="1">{% elif embedded %}<input type="hidden" name="embedded" value="1">{% endif %}
+                    <input type="hidden" name="change" value="-1">
+                    <button type="submit" aria-label="Remove one {{ item.product.name }}">−</button>
+                  </form>
+                  <span>{{ item.quantity }}</span>
+                  <form method="post" action="{% url 'shopper-update-cart-item' item.pk %}">
+                    {% csrf_token %}
+                    {% if in_live_store %}<input type="hidden" name="live_store" value="1">{% elif embedded %}<input type="hidden" name="embedded" value="1">{% endif %}
+                    <input type="hidden" name="change" value="1">
+                    <button type="submit" aria-label="Add one {{ item.product.name }}">＋</button>
+                  </form>
+                  <form class="remove-item" method="post" action="{% url 'shopper-remove-cart-item' item.pk %}">
+                    {% csrf_token %}
+                    {% if in_live_store %}<input type="hidden" name="live_store" value="1">{% elif embedded %}<input type="hidden" name="embedded" value="1">{% endif %}
+                    <button type="submit">Remove</button>
+                  </form>
+                </div>
+              </article>
+            {% empty %}
+              <div class="empty-cart"><span>🛍</span><b>Your trolley is empty</b><p>Tap “Add to trolley” on a product to get started.</p></div>
+            {% endfor %}
+          </div>
+          <div class="cart-summary">
+            <div><span>Subtotal</span><b>{{ currency_symbol }}{{ subtotal|floatformat:2 }}</b></div>
+            <div class="cart-total"><span>Total</span><strong>{{ currency_symbol }}{{ subtotal|floatformat:2 }}</strong></div>
+            {% if cart_items %}
+              <form class="demo-checkout" method="post" action="{% url 'shopper-checkout' %}">
+                {% csrf_token %}
+                {% if in_live_store %}<input type="hidden" name="live_store" value="1">{% elif embedded %}<input type="hidden" name="embedded" value="1">{% endif %}
+                <label for="demo-payment-method">Demo payment method</label>
+                <select id="demo-payment-method" name="payment_method" required>
+                  <option value="" selected disabled>Choose payment method</option>
+                  {% for value, label in payment_methods %}
+                    <option value="{{ value }}">{{ label }}</option>
+                  {% endfor %}
+                </select>
+                <button class="checkout-button" type="submit">Complete demo checkout</button>
+                <p>Demo only: UPI is recorded as the selected method, but no real payment or money transfer occurs.</p>
+              </form>
+            {% else %}
+              <p>Add products to your trolley to check out.</p>
+            {% endif %}
+          </div>
+        {% endif %}
+      </aside>
+    </div>
+  </div>
+{% if not in_live_store %}
+</body>
+</html>
+{% endif %}

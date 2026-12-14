@@ -1,0 +1,88 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page_title }} · {{ settings.store_name }}</title>
+  <link rel="stylesheet" href="{% static 'App1/styles.css' %}">
+  <link rel="stylesheet" href="{% static 'App1/dashboard.css' %}">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <a class="logo" href="{% url 'home' %}">
+      <span class="logo-mark">SR</span>
+      <span><b>Smart Retail</b><span>INTELLIGENCE PLATFORM</span></span>
+    </a>
+    <div class="store-switch">
+      <div><i class="live-dot"></i><span>{{ settings.store_name }}</span></div>
+      <small>LIVE</small>
+    </div>
+    <nav aria-label="Main navigation">
+      {% for nav_page, nav_meta in pages.items %}
+      <a class="nav{% if page == nav_page %} active{% endif %}" href="/?page={{ nav_page }}">
+        <span class="nav-icon" aria-hidden="true">
+          {% if nav_page == "dashboard" %}▦
+          {% elif nav_page == "live-store" %}◉
+          {% elif nav_page == "products" %}▣
+          {% elif nav_page == "inventory" %}▤
+          {% elif nav_page == "stock-orders" %}⇄
+          {% elif nav_page == "transactions" %}◷
+          {% elif nav_page == "guardian" %}⬡
+          {% elif nav_page == "ai-insights" %}✦
+          {% elif nav_page == "notifications" %}●
+          {% else %}⚙{% endif %}
+        </span>
+        <span>{{ nav_meta.0 }}</span>
+        {% if nav_page == "notifications" and notifications_unread and notification_count %}
+          <em>{{ notification_count }}</em>
+        {% endif %}
+      </a>
+      {% endfor %}
+    </nav>
+    <div class="sidebar-foot">
+      <div class="edge-status">
+        <div><i class="live-dot"></i><b>Django services</b></div>
+        <strong>Online</strong>
+        <span>SQLite · Django ORM</span>
+      </div>
+      <div class="profile">
+        <div>SR</div>
+        <span><b>{{ request.user.get_full_name|default:request.user.username }}</b>{{ settings.store_id }}</span>
+        <form method="post" action="{% url 'store-admin-logout' %}">
+          {% csrf_token %}
+          <button type="submit" title="Logout" aria-label="Logout">↪</button>
+        </form>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <header>
+      <form class="search" method="get" action="{% url 'home' %}">
+        <input type="hidden" name="page" value="products">
+        <span aria-hidden="true">⌕</span>
+        <input name="q" value="{% if page == 'products' %}{{ product_query }}{% endif %}" placeholder="Search products, RFID..." aria-label="Search products">
+      </form>
+      <div class="header-meta">
+        <span>{{ settings.store_id }}</span>
+        <a class="header-bell" href="/?page=notifications" aria-label="Notifications">●{% if notification_count %}<i>{{ notification_count }}</i>{% endif %}</a>
+      </div>
+    </header>
+
+    <section class="content">
+      {% if messages %}
+        <div class="message-stack" aria-live="polite">
+          {% for message in messages %}
+            <div class="message {{ message.tags }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+      {% block content %}{% endblock %}
+      <footer class="page-footer">Smart Retail Intelligence · Powered by Django</footer>
+    </section>
+  </main>
+</div>
+</body>
+</html>

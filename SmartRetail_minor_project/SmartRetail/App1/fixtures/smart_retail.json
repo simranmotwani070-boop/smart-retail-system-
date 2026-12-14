@@ -1,0 +1,1419 @@
+[
+  {
+    "model": "App1.product",
+    "pk": "c827b869-27a3-4afa-8477-8a6b5678bc6e",
+    "fields": {
+      "name": "Parle-G Biscuits 800g",
+      "category": "Snacks",
+      "rfid_tag": "RFID-BISCUIT-001",
+      "price": "80.0",
+      "purchase_price": "68.0",
+      "unit_weight": "0.8",
+      "current_stock": 35,
+      "minimum_stock": 10,
+      "supplier": "Parle",
+      "created_at": "2026-09-03T14:11:34.320182+00:00",
+      "updated_at": "2026-09-03T14:11:34.320182+00:00"
+    }
+  },
+  {
+    "model": "App1.product",
+    "pk": "a3d4f299-dd61-4f65-9372-4797ea311c89",
+    "fields": {
+      "name": "chai",
+      "category": "chai",
+      "rfid_tag": "cjai123",
+      "price": "10.0",
+      "purchase_price": "5.0",
+      "unit_weight": "1.0",
+      "current_stock": 100,
+      "minimum_stock": 10,
+      "supplier": "kuch",
+      "created_at": "2026-09-08T13:02:40.871908+00:00",
+      "updated_at": "2026-09-08T13:02:40.871908+00:00"
+    }
+  },
+  {
+    "model": "App1.product",
+    "pk": "65f59262-c181-4ca4-9a2a-bafce26a3173",
+    "fields": {
+      "name": "act popcorn",
+      "category": "snack",
+      "rfid_tag": "pop123",
+      "price": "10.0",
+      "purchase_price": "8.0",
+      "unit_weight": "1.0",
+      "current_stock": 118,
+      "minimum_stock": 10,
+      "supplier": "akshat",
+      "created_at": "2026-09-08T12:44:00.803549+00:00",
+      "updated_at": "2026-09-10T03:12:25.764792+00:00"
+    }
+  },
+  {
+    "model": "App1.product",
+    "pk": "2ea3d7e9-8b1d-4aae-91a0-ddb46ff0d142",
+    "fields": {
+      "name": "Colgate Toothpaste 200g",
+      "category": "Personal Care",
+      "rfid_tag": "RFID-PASTE-001",
+      "price": "110.0",
+      "purchase_price": "92.0",
+      "unit_weight": "0.2",
+      "current_stock": 100,
+      "minimum_stock": 6,
+      "supplier": "Colgate-Palmolive",
+      "created_at": "2026-09-03T14:11:34.320182+00:00",
+      "updated_at": "2026-09-05T06:46:48.247407+00:00"
+    }
+  },
+  {
+    "model": "App1.product",
+    "pk": "e8080a55-5721-4538-9c2d-0bb4e8fccf3d",
+    "fields": {
+      "name": "India Gate Basmati Rice 5kg",
+      "category": "Grocery",
+      "rfid_tag": "RFID-RICE-001",
+      "price": "650.0",
+      "purchase_price": "570.0",
+      "unit_weight": "5.0",
+      "current_stock": 29,
+      "minimum_stock": 5,
+      "supplier": "India Gate",
+      "created_at": "2026-09-03T14:11:34.320182+00:00",
+      "updated_at": "2026-09-05T08:39:12.813734+00:00"
+    }
+  },
+  {
+    "model": "App1.product",
+    "pk": "f8ccbf62-02aa-4d44-acd5-ba683c13d28a",
+    "fields": {
+      "name": "Britannia Bread 400g",
+      "category": "Bakery",
+      "rfid_tag": "RFID-BREAD-001",
+      "price": "45.0",
+      "purchase_price": "38.0",
+      "unit_weight": "0.4",
+      "current_stock": 10,
+      "minimum_stock": 5,
+      "supplier": "Britannia",
+      "created_at": "2026-09-03T14:11:34.320182+00:00",
+      "updated_at": "2026-09-22T14:39:55+00:00"
+    }
+  },
+  {
+    "model": "App1.product",
+    "pk": "37edf696-1b89-4dac-87a4-df3f47ac1e3d",
+    "fields": {
+      "name": "Dove Shampoo 180ml",
+      "category": "Personal Care",
+      "rfid_tag": "RFID-SHAMPOO-001",
+      "price": "220.0",
+      "purchase_price": "185.0",
+      "unit_weight": "0.2",
+      "current_stock": 76,
+      "minimum_stock": 10,
+      "supplier": "Hindustan Unilever",
+      "created_at": "2026-09-03T14:11:34.320182+00:00",
+      "updated_at": "2026-09-05T09:04:35.041117+00:00"
+    }
+  },
+  {
+    "model": "App1.product",
+    "pk": "a46f579e-a779-455c-9c56-c4cde3c09678",
+    "fields": {
+      "name": "kaju katli",
+      "category": "snack",
+      "rfid_tag": "12321",
+      "price": "85.0",
+      "purchase_price": "20.0",
+      "unit_weight": "1.0",
+      "current_stock": 48,
+      "minimum_stock": 8,
+      "supplier": "akshat",
+      "created_at": "2026-09-04T06:04:47.368474+00:00",
+      "updated_at": "2026-09-06T10:57:33.764206+00:00"
+    }
+  },
+  {
+    "model": "App1.product",
+    "pk": "8c626d74-e170-4619-b139-b7c05f620eda",
+    "fields": {
+      "name": "Fortune Sunflower Oil 1L",
+      "category": "Grocery",
+      "rfid_tag": "RFID-OIL-001",
+      "price": "140.0",
+      "purchase_price": "125.0",
+      "unit_weight": "0.9",
+      "current_stock": 43,
+      "minimum_stock": 8,
+      "supplier": "Adani Wilmar",
+      "created_at": "2026-09-03T14:11:34.320182+00:00",
+      "updated_at": "2026-09-07T04:25:06.141999+00:00"
+    }
+  },
+  {
+    "model": "App1.product",
+    "pk": "976aa7c3-a2cf-4e10-99d1-6e058b84a7f2",
+    "fields": {
+      "name": "gooday",
+      "category": "biscut",
+      "rfid_tag": "RFID 123",
+      "price": "24.0",
+      "purchase_price": "10.0",
+      "unit_weight": "10.0",
+      "current_stock": 106,
+      "minimum_stock": 5,
+      "supplier": "akshat",
+      "created_at": "2026-09-07T05:00:39.900010+00:00",
+      "updated_at": "2026-09-07T05:00:39.900010+00:00"
+    }
+  },
+  {
+    "model": "App1.product",
+    "pk": "f7de47b6-2776-4fbc-8d1d-8e3e88154b63",
+    "fields": {
+      "name": "Amul Taaza Milk 1L",
+      "category": "Dairy",
+      "rfid_tag": "RFID-MILK-001",
+      "price": "60.0",
+      "purchase_price": "52.0",
+      "unit_weight": "1.0",
+      "current_stock": 15,
+      "minimum_stock": 5,
+      "supplier": "Amul",
+      "created_at": "2026-09-03T14:11:34.320182+00:00",
+      "updated_at": "2026-09-07T19:40:28.160811+00:00"
+    }
+  },
+  {
+    "model": "App1.product",
+    "pk": "220add46-ba52-48d5-9b81-2510bf6ead60",
+    "fields": {
+      "name": "Tata Salt 1kg",
+      "category": "Grocery",
+      "rfid_tag": "RFID-SALT-001",
+      "price": "30.0",
+      "purchase_price": "25.0",
+      "unit_weight": "1.0",
+      "current_stock": 181,
+      "minimum_stock": 10,
+      "supplier": "Tata Consumer",
+      "created_at": "2026-09-03T14:11:34.320182+00:00",
+      "updated_at": "2026-09-08T05:06:43.061274+00:00"
+    }
+  },
+  {
+    "model": "App1.trolley",
+    "pk": "6e5b103b-530a-4347-b798-4cb1a0ecc3cc",
+    "fields": {
+      "trolley_number": "Cart 02",
+      "status": "available",
+      "firmware_version": "v1.0.0",
+      "created_at": "2026-09-03T14:11:34.320182+00:00",
+      "updated_at": "2026-09-03T14:11:34.320182+00:00"
+    }
+  },
+  {
+    "model": "App1.trolley",
+    "pk": "1ae62b09-b51c-4359-92cc-4bb789a2a1b3",
+    "fields": {
+      "trolley_number": "Cart 03",
+      "status": "alert",
+      "firmware_version": "v1.0.0",
+      "created_at": "2026-09-03T14:11:34.320182+00:00",
+      "updated_at": "2026-09-03T14:11:34.320182+00:00"
+    }
+  },
+  {
+    "model": "App1.trolley",
+    "pk": "d0a7523a-790c-4b58-ae9e-3edc01324ce4",
+    "fields": {
+      "trolley_number": "Cart 04",
+      "status": "shopping",
+      "firmware_version": "v1.0.0",
+      "created_at": "2026-09-03T14:11:34.320182+00:00",
+      "updated_at": "2026-09-03T14:11:34.320182+00:00"
+    }
+  },
+  {
+    "model": "App1.trolley",
+    "pk": "e3178fdf-029c-4fd9-8411-06739012c734",
+    "fields": {
+      "trolley_number": "Cart 01",
+      "status": "available",
+      "firmware_version": "v1.0.0",
+      "created_at": "2026-09-03T14:11:34.320182+00:00",
+      "updated_at": "2026-09-06T12:45:58.756720+00:00"
+    }
+  },
+  {
+    "model": "App1.trolley",
+    "pk": "2e296219-10bd-4ff9-93de-ead8bba10088",
+    "fields": {
+      "trolley_number": "Cart 05",
+      "status": "available",
+      "firmware_version": "v1.0.0",
+      "created_at": "2026-09-05T15:54:45.713954+00:00",
+      "updated_at": "2026-09-22T14:39:55+00:00"
+    }
+  },
+  {
+    "model": "App1.retailtransaction",
+    "pk": "406b8a78-2692-4f40-b2f8-73ace70a983c",
+    "fields": {
+      "trolley": "e3178fdf-029c-4fd9-8411-06739012c734",
+      "total_amount": "975.0",
+      "payment_status": "paid",
+      "created_at": "2026-09-05T08:26:54.163636+00:00"
+    }
+  },
+  {
+    "model": "App1.retailtransaction",
+    "pk": "479adc1f-12f2-408e-b128-44a1942c7aec",
+    "fields": {
+      "trolley": "e3178fdf-029c-4fd9-8411-06739012c734",
+      "total_amount": "975.0",
+      "payment_status": "paid",
+      "created_at": "2026-09-05T08:29:00.362094+00:00"
+    }
+  },
+  {
+    "model": "App1.retailtransaction",
+    "pk": "a42c100e-5211-4595-8664-2b48d7fc9cb2",
+    "fields": {
+      "trolley": "e3178fdf-029c-4fd9-8411-06739012c734",
+      "total_amount": "975.0",
+      "payment_status": "paid",
+      "created_at": "2026-09-05T08:39:12.122368+00:00"
+    }
+  },
+  {
+    "model": "App1.retailtransaction",
+    "pk": "524b294e-8d2d-4479-9103-95a42d26702c",
+    "fields": {
+      "trolley": "e3178fdf-029c-4fd9-8411-06739012c734",
+      "total_amount": "325.0",
+      "payment_status": "paid",
+      "created_at": "2026-09-05T09:04:34.530952+00:00"
+    }
+  },
+  {
+    "model": "App1.retailtransaction",
+    "pk": "91e61ebc-5671-468a-bebc-1eb23547f9e3",
+    "fields": {
+      "trolley": "e3178fdf-029c-4fd9-8411-06739012c734",
+      "total_amount": "85.0",
+      "payment_status": "paid",
+      "created_at": "2026-09-06T10:57:33.402365+00:00"
+    }
+  },
+  {
+    "model": "App1.retailtransaction",
+    "pk": "116d8d4c-8cbf-44bb-9ecc-f9dfba30d375",
+    "fields": {
+      "trolley": "e3178fdf-029c-4fd9-8411-06739012c734",
+      "total_amount": "140.0",
+      "payment_status": "paid",
+      "created_at": "2026-09-06T12:45:57.740120+00:00"
+    }
+  },
+  {
+    "model": "App1.retailtransaction",
+    "pk": "fcc94116-7b37-47ef-842d-bfc8d3837723",
+    "fields": {
+      "trolley": "e3178fdf-029c-4fd9-8411-06739012c734",
+      "total_amount": "140.0",
+      "payment_status": "paid",
+      "created_at": "2026-09-07T04:25:04.525176+00:00"
+    }
+  },
+  {
+    "model": "App1.retailtransaction",
+    "pk": "5d8932cf-7ab8-4a4b-be46-cbe053b11e7e",
+    "fields": {
+      "trolley": "e3178fdf-029c-4fd9-8411-06739012c734",
+      "total_amount": "140.0",
+      "payment_status": "paid",
+      "created_at": "2026-09-07T04:25:05.715398+00:00"
+    }
+  },
+  {
+    "model": "App1.retailtransaction",
+    "pk": "f497241f-ddf1-4046-ba82-6c137cf9710a",
+    "fields": {
+      "trolley": "2e296219-10bd-4ff9-93de-ead8bba10088",
+      "total_amount": "240.0",
+      "payment_status": "paid",
+      "created_at": "2026-09-07T19:40:27.318032+00:00"
+    }
+  },
+  {
+    "model": "App1.retailtransaction",
+    "pk": "8835b80f-6379-4373-ac6e-1c65d472a937",
+    "fields": {
+      "trolley": "2e296219-10bd-4ff9-93de-ead8bba10088",
+      "total_amount": "45.0",
+      "payment_status": "paid",
+      "created_at": "2026-09-22T14:39:55+00:00"
+    }
+  },
+  {
+    "model": "App1.transactionitem",
+    "pk": "f69716e7-08df-4811-8c0b-86e038bfbb8a",
+    "fields": {
+      "transaction": "406b8a78-2692-4f40-b2f8-73ace70a983c",
+      "product": "f7de47b6-2776-4fbc-8d1d-8e3e88154b63",
+      "quantity": 1,
+      "unit_price": "60.0",
+      "total_price": "60.0"
+    }
+  },
+  {
+    "model": "App1.transactionitem",
+    "pk": "834a5643-da16-4f8d-853f-11a7658f57ac",
+    "fields": {
+      "transaction": "406b8a78-2692-4f40-b2f8-73ace70a983c",
+      "product": "f8ccbf62-02aa-4d44-acd5-ba683c13d28a",
+      "quantity": 1,
+      "unit_price": "45.0",
+      "total_price": "45.0"
+    }
+  },
+  {
+    "model": "App1.transactionitem",
+    "pk": "dbe15754-6cf8-4362-ad66-caf70666b1ec",
+    "fields": {
+      "transaction": "406b8a78-2692-4f40-b2f8-73ace70a983c",
+      "product": "37edf696-1b89-4dac-87a4-df3f47ac1e3d",
+      "quantity": 1,
+      "unit_price": "220.0",
+      "total_price": "220.0"
+    }
+  },
+  {
+    "model": "App1.transactionitem",
+    "pk": "260e48d9-cde3-47dd-a7a8-eacc616a9082",
+    "fields": {
+      "transaction": "406b8a78-2692-4f40-b2f8-73ace70a983c",
+      "product": "e8080a55-5721-4538-9c2d-0bb4e8fccf3d",
+      "quantity": 1,
+      "unit_price": "650.0",
+      "total_price": "650.0"
+    }
+  },
+  {
+    "model": "App1.transactionitem",
+    "pk": "e9126fbf-4384-42a7-8522-7cc80566be25",
+    "fields": {
+      "transaction": "479adc1f-12f2-408e-b128-44a1942c7aec",
+      "product": "f7de47b6-2776-4fbc-8d1d-8e3e88154b63",
+      "quantity": 1,
+      "unit_price": "60.0",
+      "total_price": "60.0"
+    }
+  },
+  {
+    "model": "App1.transactionitem",
+    "pk": "8bf218ba-064f-4be0-9e27-4d68686b3cb6",
+    "fields": {
+      "transaction": "479adc1f-12f2-408e-b128-44a1942c7aec",
+      "product": "f8ccbf62-02aa-4d44-acd5-ba683c13d28a",
+      "quantity": 1,
+      "unit_price": "45.0",
+      "total_price": "45.0"
+    }
+  },
+  {
+    "model": "App1.transactionitem",
+    "pk": "2344a59e-2af8-4a02-b4da-2cf29a665a14",
+    "fields": {
+      "transaction": "479adc1f-12f2-408e-b128-44a1942c7aec",
+      "product": "37edf696-1b89-4dac-87a4-df3f47ac1e3d",
+      "quantity": 1,
+      "unit_price": "220.0",
+      "total_price": "220.0"
+    }
+  },
+  {
+    "model": "App1.transactionitem",
+    "pk": "f4b4a3cc-ac14-4734-bc18-d5fc15245dae",
+    "fields": {
+      "transaction": "479adc1f-12f2-408e-b128-44a1942c7aec",
+      "product": "e8080a55-5721-4538-9c2d-0bb4e8fccf3d",
+      "quantity": 1,
+      "unit_price": "650.0",
+      "total_price": "650.0"
+    }
+  },
+  {
+    "model": "App1.transactionitem",
+    "pk": "d44c74cc-34d1-4526-a9d7-d58b195f0ff6",
+    "fields": {
+      "transaction": "a42c100e-5211-4595-8664-2b48d7fc9cb2",
+      "product": "f7de47b6-2776-4fbc-8d1d-8e3e88154b63",
+      "quantity": 1,
+      "unit_price": "60.0",
+      "total_price": "60.0"
+    }
+  },
+  {
+    "model": "App1.transactionitem",
+    "pk": "f61d2491-5ff4-4f3d-ba8f-a12e81a28cc7",
+    "fields": {
+      "transaction": "a42c100e-5211-4595-8664-2b48d7fc9cb2",
+      "product": "f8ccbf62-02aa-4d44-acd5-ba683c13d28a",
+      "quantity": 1,
+      "unit_price": "45.0",
+      "total_price": "45.0"
+    }
+  },
+  {
+    "model": "App1.transactionitem",
+    "pk": "3f121c70-3748-412c-9582-cf5bfa246993",
+    "fields": {
+      "transaction": "a42c100e-5211-4595-8664-2b48d7fc9cb2",
+      "product": "37edf696-1b89-4dac-87a4-df3f47ac1e3d",
+      "quantity": 1,
+      "unit_price": "220.0",
+      "total_price": "220.0"
+    }
+  },
+  {
+    "model": "App1.transactionitem",
+    "pk": "3ba05c17-0a36-489b-a3e7-793e5f4c7b24",
+    "fields": {
+      "transaction": "a42c100e-5211-4595-8664-2b48d7fc9cb2",
+      "product": "e8080a55-5721-4538-9c2d-0bb4e8fccf3d",
+      "quantity": 1,
+      "unit_price": "650.0",
+      "total_price": "650.0"
+    }
+  },
+  {
+    "model": "App1.transactionitem",
+    "pk": "107f190e-8c76-46e8-866d-08e97ecfb495",
+    "fields": {
+      "transaction": "524b294e-8d2d-4479-9103-95a42d26702c",
+      "product": "f7de47b6-2776-4fbc-8d1d-8e3e88154b63",
+      "quantity": 1,
+      "unit_price": "60.0",
+      "total_price": "60.0"
+    }
+  },
+  {
+    "model": "App1.transactionitem",
+    "pk": "50de32db-7d98-46bd-bd49-d2d4af3eb24b",
+    "fields": {
+      "transaction": "524b294e-8d2d-4479-9103-95a42d26702c",
+      "product": "f8ccbf62-02aa-4d44-acd5-ba683c13d28a",
+      "quantity": 1,
+      "unit_price": "45.0",
+      "total_price": "45.0"
+    }
+  },
+  {
+    "model": "App1.transactionitem",
+    "pk": "57f7e2de-3c2a-4ada-a8d8-3a13b0c30e88",
+    "fields": {
+      "transaction": "524b294e-8d2d-4479-9103-95a42d26702c",
+      "product": "37edf696-1b89-4dac-87a4-df3f47ac1e3d",
+      "quantity": 1,
+      "unit_price": "220.0",
+      "total_price": "220.0"
+    }
+  },
+  {
+    "model": "App1.transactionitem",
+    "pk": "49701a81-bfbf-4060-b186-51900f87d19a",
+    "fields": {
+      "transaction": "91e61ebc-5671-468a-bebc-1eb23547f9e3",
+      "product": "a46f579e-a779-455c-9c56-c4cde3c09678",
+      "quantity": 1,
+      "unit_price": "85.0",
+      "total_price": "85.0"
+    }
+  },
+  {
+    "model": "App1.transactionitem",
+    "pk": "f2a71477-0968-46a5-9485-2266a441ec8d",
+    "fields": {
+      "transaction": "116d8d4c-8cbf-44bb-9ecc-f9dfba30d375",
+      "product": "8c626d74-e170-4619-b139-b7c05f620eda",
+      "quantity": 1,
+      "unit_price": "140.0",
+      "total_price": "140.0"
+    }
+  },
+  {
+    "model": "App1.transactionitem",
+    "pk": "90fa55aa-36e0-431e-b2e0-b9568692bdad",
+    "fields": {
+      "transaction": "fcc94116-7b37-47ef-842d-bfc8d3837723",
+      "product": "8c626d74-e170-4619-b139-b7c05f620eda",
+      "quantity": 1,
+      "unit_price": "140.0",
+      "total_price": "140.0"
+    }
+  },
+  {
+    "model": "App1.transactionitem",
+    "pk": "e28fc16b-0e9a-44f6-81f5-5b99ded52cf9",
+    "fields": {
+      "transaction": "5d8932cf-7ab8-4a4b-be46-cbe053b11e7e",
+      "product": "8c626d74-e170-4619-b139-b7c05f620eda",
+      "quantity": 1,
+      "unit_price": "140.0",
+      "total_price": "140.0"
+    }
+  },
+  {
+    "model": "App1.transactionitem",
+    "pk": "c7f8b6de-4e48-4997-92c6-53c869495b5f",
+    "fields": {
+      "transaction": "f497241f-ddf1-4046-ba82-6c137cf9710a",
+      "product": "f7de47b6-2776-4fbc-8d1d-8e3e88154b63",
+      "quantity": 1,
+      "unit_price": "60.0",
+      "total_price": "60.0"
+    }
+  },
+  {
+    "model": "App1.transactionitem",
+    "pk": "23f62d44-6734-4336-a754-0cdca7b03ed8",
+    "fields": {
+      "transaction": "f497241f-ddf1-4046-ba82-6c137cf9710a",
+      "product": "f7de47b6-2776-4fbc-8d1d-8e3e88154b63",
+      "quantity": 1,
+      "unit_price": "60.0",
+      "total_price": "60.0"
+    }
+  },
+  {
+    "model": "App1.transactionitem",
+    "pk": "6d02cf9f-b709-4b66-a53e-48e285c7cb3a",
+    "fields": {
+      "transaction": "f497241f-ddf1-4046-ba82-6c137cf9710a",
+      "product": "f7de47b6-2776-4fbc-8d1d-8e3e88154b63",
+      "quantity": 1,
+      "unit_price": "60.0",
+      "total_price": "60.0"
+    }
+  },
+  {
+    "model": "App1.transactionitem",
+    "pk": "58a2ae85-0758-409a-95af-70b1a4674cb4",
+    "fields": {
+      "transaction": "f497241f-ddf1-4046-ba82-6c137cf9710a",
+      "product": "f7de47b6-2776-4fbc-8d1d-8e3e88154b63",
+      "quantity": 1,
+      "unit_price": "60.0",
+      "total_price": "60.0"
+    }
+  },
+  {
+    "model": "App1.transactionitem",
+    "pk": "6983fddf-5b6e-4121-93ec-8d382847ff1b",
+    "fields": {
+      "transaction": "8835b80f-6379-4373-ac6e-1c65d472a937",
+      "product": "f8ccbf62-02aa-4d44-acd5-ba683c13d28a",
+      "quantity": 1,
+      "unit_price": "45.0",
+      "total_price": "45.0"
+    }
+  },
+  {
+    "model": "App1.stockorder",
+    "pk": "62a9811e-7464-46f0-bcd1-15ac99e88fbe",
+    "fields": {
+      "supplier": "akshat",
+      "order_date": "2026-09-04",
+      "expected_date": "2026-09-10",
+      "notes": null,
+      "status": "pending",
+      "created_at": "2026-09-04T08:10:49.683651+00:00",
+      "updated_at": "2026-09-04T08:10:49.683651+00:00"
+    }
+  },
+  {
+    "model": "App1.stockorder",
+    "pk": "e7194d65-db0a-4ebe-a18d-9af6ba85ec60",
+    "fields": {
+      "supplier": "vyuty",
+      "order_date": "2026-09-04",
+      "expected_date": "2026-09-25",
+      "notes": null,
+      "status": "partially_received",
+      "created_at": "2026-09-04T08:05:05.590206+00:00",
+      "updated_at": "2026-09-04T10:24:28.668923+00:00"
+    }
+  },
+  {
+    "model": "App1.stockorder",
+    "pk": "76fd46fc-5e76-4480-9996-ba45104b7049",
+    "fields": {
+      "supplier": "hjahji",
+      "order_date": "2026-09-04",
+      "expected_date": "2026-09-10",
+      "notes": null,
+      "status": "partially_received",
+      "created_at": "2026-09-04T08:01:12.910071+00:00",
+      "updated_at": "2026-09-05T06:46:48.164935+00:00"
+    }
+  },
+  {
+    "model": "App1.stockorder",
+    "pk": "b68d32ec-bdc9-48bb-b716-804e867ff180",
+    "fields": {
+      "supplier": "KANHA",
+      "order_date": "2026-09-04",
+      "expected_date": "2026-09-17",
+      "notes": null,
+      "status": "partially_received",
+      "created_at": "2026-09-04T08:04:05.965610+00:00",
+      "updated_at": "2026-09-05T07:30:24.780962+00:00"
+    }
+  },
+  {
+    "model": "App1.stockorder",
+    "pk": "0c6a205d-d335-4938-8610-67652ebd8d37",
+    "fields": {
+      "supplier": "Amul",
+      "order_date": "2026-09-06",
+      "expected_date": "2026-09-10",
+      "notes": null,
+      "status": "pending",
+      "created_at": "2026-09-06T11:24:17.864677+00:00",
+      "updated_at": "2026-09-06T11:24:17.864677+00:00"
+    }
+  },
+  {
+    "model": "App1.stockorder",
+    "pk": "700d1b62-e2c8-49ac-a8e5-65975ba81b61",
+    "fields": {
+      "supplier": "Amul",
+      "order_date": "2026-09-06",
+      "expected_date": "2026-09-10",
+      "notes": null,
+      "status": "partially_received",
+      "created_at": "2026-09-06T11:41:26.756168+00:00",
+      "updated_at": "2026-09-06T12:28:40.120570+00:00"
+    }
+  },
+  {
+    "model": "App1.stockorder",
+    "pk": "c66be5e5-2be3-40b7-934b-3a916632b728",
+    "fields": {
+      "supplier": "nrj",
+      "order_date": "2026-09-05",
+      "expected_date": "2026-09-16",
+      "notes": null,
+      "status": "partially_received",
+      "created_at": "2026-09-05T06:44:23.931230+00:00",
+      "updated_at": "2026-09-08T05:06:42.907942+00:00"
+    }
+  },
+  {
+    "model": "App1.stockorder",
+    "pk": "42b07ac5-a701-4360-a972-1c00333b05b1",
+    "fields": {
+      "supplier": "akshat",
+      "order_date": "2026-09-08",
+      "expected_date": "2006-02-02",
+      "notes": null,
+      "status": "received",
+      "created_at": "2026-09-08T12:44:53.906296+00:00",
+      "updated_at": "2026-09-10T03:12:25.549957+00:00"
+    }
+  },
+  {
+    "model": "App1.stockorder",
+    "pk": "ad467f9a-22d4-5c93-a674-6c7bd31e6285",
+    "fields": {
+      "supplier": "ABC Suppliers",
+      "order_date": null,
+      "expected_date": "2026-09-25",
+      "notes": null,
+      "status": "pending",
+      "created_at": null,
+      "updated_at": null
+    }
+  },
+  {
+    "model": "App1.stockorder",
+    "pk": "4d5e92c9-f9a0-517f-a647-b58b3c063167",
+    "fields": {
+      "supplier": "ABC Suppliers",
+      "order_date": null,
+      "expected_date": "2026-09-25",
+      "notes": null,
+      "status": "pending",
+      "created_at": null,
+      "updated_at": null
+    }
+  },
+  {
+    "model": "App1.stockorder",
+    "pk": "ca75cabe-0aea-560a-8ab2-8ae1f75645bb",
+    "fields": {
+      "supplier": "ABC Suppliers",
+      "order_date": null,
+      "expected_date": "2026-09-25",
+      "notes": null,
+      "status": "pending",
+      "created_at": null,
+      "updated_at": null
+    }
+  },
+  {
+    "model": "App1.stockorder",
+    "pk": "c0a52e48-d3cd-4522-b5f3-2f05dafff900",
+    "fields": {
+      "supplier": "TEST SUPPLIER",
+      "order_date": null,
+      "expected_date": "2026-09-25",
+      "notes": null,
+      "status": "pending",
+      "created_at": null,
+      "updated_at": null
+    }
+  },
+  {
+    "model": "App1.stockorder",
+    "pk": "f440f10e-b723-5b46-a3bd-5716511a6372",
+    "fields": {
+      "supplier": "ABC Suppliers",
+      "order_date": null,
+      "expected_date": "2026-09-25",
+      "notes": null,
+      "status": "pending",
+      "created_at": null,
+      "updated_at": null
+    }
+  },
+  {
+    "model": "App1.stockorder",
+    "pk": "a96adcab-fe2a-46ca-8503-67dc1d7681c0",
+    "fields": {
+      "supplier": "Test Supplier",
+      "order_date": null,
+      "expected_date": "2026-09-30",
+      "notes": null,
+      "status": "pending",
+      "created_at": null,
+      "updated_at": null
+    }
+  },
+  {
+    "model": "App1.stockorderitem",
+    "pk": "94efc41b-df31-43c0-b412-e7b2c143158a",
+    "fields": {
+      "order": "62a9811e-7464-46f0-bcd1-15ac99e88fbe",
+      "product": "8c626d74-e170-4619-b139-b7c05f620eda",
+      "quantity_ordered": 90,
+      "quantity_received": 0,
+      "purchase_price": "125.0"
+    }
+  },
+  {
+    "model": "App1.stockorderitem",
+    "pk": "c405b275-be04-46f3-a69a-6a21f1febc16",
+    "fields": {
+      "order": "e7194d65-db0a-4ebe-a18d-9af6ba85ec60",
+      "product": "a46f579e-a779-455c-9c56-c4cde3c09678",
+      "quantity_ordered": 87,
+      "quantity_received": 45,
+      "purchase_price": "20.0"
+    }
+  },
+  {
+    "model": "App1.stockorderitem",
+    "pk": "272d91fd-2182-4bf2-91ea-4dfcece1f62c",
+    "fields": {
+      "order": "76fd46fc-5e76-4480-9996-ba45104b7049",
+      "product": "2ea3d7e9-8b1d-4aae-91a0-ddb46ff0d142",
+      "quantity_ordered": 90,
+      "quantity_received": 42,
+      "purchase_price": "92.0"
+    }
+  },
+  {
+    "model": "App1.stockorderitem",
+    "pk": "3819fc05-2b5c-4ad7-847e-cfce04730be9",
+    "fields": {
+      "order": "b68d32ec-bdc9-48bb-b716-804e867ff180",
+      "product": "e8080a55-5721-4538-9c2d-0bb4e8fccf3d",
+      "quantity_ordered": 89,
+      "quantity_received": 65,
+      "purchase_price": "570.0"
+    }
+  },
+  {
+    "model": "App1.stockorderitem",
+    "pk": "54e11845-be45-4118-9762-7341a8071fa6",
+    "fields": {
+      "order": "700d1b62-e2c8-49ac-a8e5-65975ba81b61",
+      "product": "8c626d74-e170-4619-b139-b7c05f620eda",
+      "quantity_ordered": 20,
+      "quantity_received": 0,
+      "purchase_price": "50.0"
+    }
+  },
+  {
+    "model": "App1.stockorderitem",
+    "pk": "3180a724-341f-4eac-bb39-2957ff3718db",
+    "fields": {
+      "order": "700d1b62-e2c8-49ac-a8e5-65975ba81b61",
+      "product": "8c626d74-e170-4619-b139-b7c05f620eda",
+      "quantity_ordered": 20,
+      "quantity_received": 20,
+      "purchase_price": "50.0"
+    }
+  },
+  {
+    "model": "App1.stockorderitem",
+    "pk": "ab51a1b3-5316-4a71-aea5-24b7e2487708",
+    "fields": {
+      "order": "c66be5e5-2be3-40b7-934b-3a916632b728",
+      "product": "220add46-ba52-48d5-9b81-2510bf6ead60",
+      "quantity_ordered": 785,
+      "quantity_received": 141,
+      "purchase_price": "25.0"
+    }
+  },
+  {
+    "model": "App1.stockorderitem",
+    "pk": "f32df584-853f-441f-8003-2ed8a1f3bf53",
+    "fields": {
+      "order": "42b07ac5-a701-4360-a972-1c00333b05b1",
+      "product": "65f59262-c181-4ca4-9a2a-bafce26a3173",
+      "quantity_ordered": 100,
+      "quantity_received": 100,
+      "purchase_price": "8.0"
+    }
+  },
+  {
+    "model": "App1.inventorymovement",
+    "pk": "9acc063e-3f37-44ee-84fb-f5ccf2f7f415",
+    "fields": {
+      "product": "220add46-ba52-48d5-9b81-2510bf6ead60",
+      "type": "PURCHASE",
+      "quantity": 5,
+      "reference_id": "c66be5e5-2be3-40b7-934b-3a916632b728",
+      "notes": null,
+      "created_at": "2026-09-05T06:54:17.348931+00:00"
+    }
+  },
+  {
+    "model": "App1.inventorymovement",
+    "pk": "6e29d288-d468-4572-948f-084d7df24f95",
+    "fields": {
+      "product": "220add46-ba52-48d5-9b81-2510bf6ead60",
+      "type": "PURCHASE",
+      "quantity": 5,
+      "reference_id": "c66be5e5-2be3-40b7-934b-3a916632b728",
+      "notes": null,
+      "created_at": "2026-09-05T07:29:36.806356+00:00"
+    }
+  },
+  {
+    "model": "App1.inventorymovement",
+    "pk": "0c287cc6-d0d2-4834-98ff-75b64187209a",
+    "fields": {
+      "product": "e8080a55-5721-4538-9c2d-0bb4e8fccf3d",
+      "type": "PURCHASE",
+      "quantity": 20,
+      "reference_id": "b68d32ec-bdc9-48bb-b716-804e867ff180",
+      "notes": null,
+      "created_at": "2026-09-05T07:30:25.049787+00:00"
+    }
+  },
+  {
+    "model": "App1.inventorymovement",
+    "pk": "51e78d4b-f1db-42a2-a451-f4b4851f04e8",
+    "fields": {
+      "product": "f7de47b6-2776-4fbc-8d1d-8e3e88154b63",
+      "type": "SALE",
+      "quantity": 1,
+      "reference_id": "406b8a78-2692-4f40-b2f8-73ace70a983c",
+      "notes": null,
+      "created_at": "2026-09-05T08:26:54.680032+00:00"
+    }
+  },
+  {
+    "model": "App1.inventorymovement",
+    "pk": "8c03e484-4125-4127-ad0b-fe73acd368b9",
+    "fields": {
+      "product": "f8ccbf62-02aa-4d44-acd5-ba683c13d28a",
+      "type": "SALE",
+      "quantity": 1,
+      "reference_id": "406b8a78-2692-4f40-b2f8-73ace70a983c",
+      "notes": null,
+      "created_at": "2026-09-05T08:26:54.926242+00:00"
+    }
+  },
+  {
+    "model": "App1.inventorymovement",
+    "pk": "4e312405-526b-4bdd-8c45-e6f9818f136f",
+    "fields": {
+      "product": "37edf696-1b89-4dac-87a4-df3f47ac1e3d",
+      "type": "SALE",
+      "quantity": 1,
+      "reference_id": "406b8a78-2692-4f40-b2f8-73ace70a983c",
+      "notes": null,
+      "created_at": "2026-09-05T08:26:55.159713+00:00"
+    }
+  },
+  {
+    "model": "App1.inventorymovement",
+    "pk": "d3b9a041-1004-44f0-bd3b-117ee5fdc711",
+    "fields": {
+      "product": "e8080a55-5721-4538-9c2d-0bb4e8fccf3d",
+      "type": "SALE",
+      "quantity": 1,
+      "reference_id": "406b8a78-2692-4f40-b2f8-73ace70a983c",
+      "notes": null,
+      "created_at": "2026-09-05T08:26:55.319129+00:00"
+    }
+  },
+  {
+    "model": "App1.inventorymovement",
+    "pk": "f459d657-dfbf-4280-becf-7e0da4063e1c",
+    "fields": {
+      "product": "f7de47b6-2776-4fbc-8d1d-8e3e88154b63",
+      "type": "SALE",
+      "quantity": 1,
+      "reference_id": "479adc1f-12f2-408e-b128-44a1942c7aec",
+      "notes": null,
+      "created_at": "2026-09-05T08:29:00.600728+00:00"
+    }
+  },
+  {
+    "model": "App1.inventorymovement",
+    "pk": "318ee2b3-4895-46d7-afeb-a5dfaad43306",
+    "fields": {
+      "product": "f8ccbf62-02aa-4d44-acd5-ba683c13d28a",
+      "type": "SALE",
+      "quantity": 1,
+      "reference_id": "479adc1f-12f2-408e-b128-44a1942c7aec",
+      "notes": null,
+      "created_at": "2026-09-05T08:29:01.078573+00:00"
+    }
+  },
+  {
+    "model": "App1.inventorymovement",
+    "pk": "8f51a4f9-4732-40b1-b159-7ac1bc2803ba",
+    "fields": {
+      "product": "37edf696-1b89-4dac-87a4-df3f47ac1e3d",
+      "type": "SALE",
+      "quantity": 1,
+      "reference_id": "479adc1f-12f2-408e-b128-44a1942c7aec",
+      "notes": null,
+      "created_at": "2026-09-05T08:29:01.240266+00:00"
+    }
+  },
+  {
+    "model": "App1.inventorymovement",
+    "pk": "8924544d-a2d8-42b6-b61d-2e9c0854f65a",
+    "fields": {
+      "product": "e8080a55-5721-4538-9c2d-0bb4e8fccf3d",
+      "type": "SALE",
+      "quantity": 1,
+      "reference_id": "479adc1f-12f2-408e-b128-44a1942c7aec",
+      "notes": null,
+      "created_at": "2026-09-05T08:29:01.398988+00:00"
+    }
+  },
+  {
+    "model": "App1.inventorymovement",
+    "pk": "31fe82b0-c841-4044-b03b-47f8daeadb9f",
+    "fields": {
+      "product": "f7de47b6-2776-4fbc-8d1d-8e3e88154b63",
+      "type": "SALE",
+      "quantity": 1,
+      "reference_id": "a42c100e-5211-4595-8664-2b48d7fc9cb2",
+      "notes": null,
+      "created_at": "2026-09-05T08:39:12.358850+00:00"
+    }
+  },
+  {
+    "model": "App1.inventorymovement",
+    "pk": "9778ed4a-9050-4e65-be6a-1656e193c408",
+    "fields": {
+      "product": "f8ccbf62-02aa-4d44-acd5-ba683c13d28a",
+      "type": "SALE",
+      "quantity": 1,
+      "reference_id": "a42c100e-5211-4595-8664-2b48d7fc9cb2",
+      "notes": null,
+      "created_at": "2026-09-05T08:39:12.517691+00:00"
+    }
+  },
+  {
+    "model": "App1.inventorymovement",
+    "pk": "d92b35ee-01d0-4adb-a0ce-08db2c8456f0",
+    "fields": {
+      "product": "37edf696-1b89-4dac-87a4-df3f47ac1e3d",
+      "type": "SALE",
+      "quantity": 1,
+      "reference_id": "a42c100e-5211-4595-8664-2b48d7fc9cb2",
+      "notes": null,
+      "created_at": "2026-09-05T08:39:12.678295+00:00"
+    }
+  },
+  {
+    "model": "App1.inventorymovement",
+    "pk": "591e2e5e-03ec-417c-bf13-e5a8c5779ea7",
+    "fields": {
+      "product": "e8080a55-5721-4538-9c2d-0bb4e8fccf3d",
+      "type": "SALE",
+      "quantity": 1,
+      "reference_id": "a42c100e-5211-4595-8664-2b48d7fc9cb2",
+      "notes": null,
+      "created_at": "2026-09-05T08:39:12.883283+00:00"
+    }
+  },
+  {
+    "model": "App1.inventorymovement",
+    "pk": "f65cda08-8fcf-4cfc-b530-f00b50da628d",
+    "fields": {
+      "product": "f7de47b6-2776-4fbc-8d1d-8e3e88154b63",
+      "type": "SALE",
+      "quantity": 1,
+      "reference_id": "524b294e-8d2d-4479-9103-95a42d26702c",
+      "notes": null,
+      "created_at": "2026-09-05T09:04:34.812591+00:00"
+    }
+  },
+  {
+    "model": "App1.inventorymovement",
+    "pk": "c0d2faa5-1078-4014-a430-848185bd07ae",
+    "fields": {
+      "product": "f8ccbf62-02aa-4d44-acd5-ba683c13d28a",
+      "type": "SALE",
+      "quantity": 1,
+      "reference_id": "524b294e-8d2d-4479-9103-95a42d26702c",
+      "notes": null,
+      "created_at": "2026-09-05T09:04:34.968732+00:00"
+    }
+  },
+  {
+    "model": "App1.inventorymovement",
+    "pk": "af6267d9-93b1-49cb-8c8c-08de041f957a",
+    "fields": {
+      "product": "37edf696-1b89-4dac-87a4-df3f47ac1e3d",
+      "type": "SALE",
+      "quantity": 1,
+      "reference_id": "524b294e-8d2d-4479-9103-95a42d26702c",
+      "notes": null,
+      "created_at": "2026-09-05T09:04:35.169077+00:00"
+    }
+  },
+  {
+    "model": "App1.inventorymovement",
+    "pk": "6aad0cbb-1f0d-48e9-b153-05fa7e973483",
+    "fields": {
+      "product": "220add46-ba52-48d5-9b81-2510bf6ead60",
+      "type": "PURCHASE",
+      "quantity": 69,
+      "reference_id": "c66be5e5-2be3-40b7-934b-3a916632b728",
+      "notes": null,
+      "created_at": "2026-09-05T18:28:19.905506+00:00"
+    }
+  },
+  {
+    "model": "App1.inventorymovement",
+    "pk": "29e06e33-e0f5-41ae-81a2-00deb86a8a87",
+    "fields": {
+      "product": "a46f579e-a779-455c-9c56-c4cde3c09678",
+      "type": "SALE",
+      "quantity": 1,
+      "reference_id": "91e61ebc-5671-468a-bebc-1eb23547f9e3",
+      "notes": null,
+      "created_at": "2026-09-06T10:57:33.903432+00:00"
+    }
+  },
+  {
+    "model": "App1.inventorymovement",
+    "pk": "9b0c1fcd-4798-4ddd-84c6-5cd1ec76ca72",
+    "fields": {
+      "product": "8c626d74-e170-4619-b139-b7c05f620eda",
+      "type": "PURCHASE",
+      "quantity": 20,
+      "reference_id": "3180a724-341f-4eac-bb39-2957ff3718db",
+      "notes": null,
+      "created_at": "2026-09-06T12:28:39.647957+00:00"
+    }
+  },
+  {
+    "model": "App1.inventorymovement",
+    "pk": "17daf5d1-8826-4b56-be33-a4d11f51d180",
+    "fields": {
+      "product": "8c626d74-e170-4619-b139-b7c05f620eda",
+      "type": "SALE",
+      "quantity": 1,
+      "reference_id": "116d8d4c-8cbf-44bb-9ecc-f9dfba30d375",
+      "notes": null,
+      "created_at": "2026-09-06T12:45:58.446977+00:00"
+    }
+  },
+  {
+    "model": "App1.inventorymovement",
+    "pk": "94e549f1-9357-4f03-b6f5-9e769c8b1b50",
+    "fields": {
+      "product": "8c626d74-e170-4619-b139-b7c05f620eda",
+      "type": "SALE",
+      "quantity": 1,
+      "reference_id": "fcc94116-7b37-47ef-842d-bfc8d3837723",
+      "notes": null,
+      "created_at": "2026-09-07T04:25:06.240705+00:00"
+    }
+  },
+  {
+    "model": "App1.inventorymovement",
+    "pk": "d46a64c3-0f2f-4f42-be10-594b9dd0350b",
+    "fields": {
+      "product": "8c626d74-e170-4619-b139-b7c05f620eda",
+      "type": "SALE",
+      "quantity": 1,
+      "reference_id": "5d8932cf-7ab8-4a4b-be46-cbe053b11e7e",
+      "notes": null,
+      "created_at": "2026-09-07T04:25:06.293127+00:00"
+    }
+  },
+  {
+    "model": "App1.inventorymovement",
+    "pk": "98bff2a4-e691-4a47-ad52-20874cd63abd",
+    "fields": {
+      "product": "f7de47b6-2776-4fbc-8d1d-8e3e88154b63",
+      "type": "SALE",
+      "quantity": 1,
+      "reference_id": "f497241f-ddf1-4046-ba82-6c137cf9710a",
+      "notes": null,
+      "created_at": "2026-09-07T19:40:27.791992+00:00"
+    }
+  },
+  {
+    "model": "App1.inventorymovement",
+    "pk": "36423153-eff6-40da-80f6-c0342a233678",
+    "fields": {
+      "product": "f7de47b6-2776-4fbc-8d1d-8e3e88154b63",
+      "type": "SALE",
+      "quantity": 1,
+      "reference_id": "f497241f-ddf1-4046-ba82-6c137cf9710a",
+      "notes": null,
+      "created_at": "2026-09-07T19:40:27.941826+00:00"
+    }
+  },
+  {
+    "model": "App1.inventorymovement",
+    "pk": "bfa15e88-5088-41f3-8265-2b8aff59c3fd",
+    "fields": {
+      "product": "f7de47b6-2776-4fbc-8d1d-8e3e88154b63",
+      "type": "SALE",
+      "quantity": 1,
+      "reference_id": "f497241f-ddf1-4046-ba82-6c137cf9710a",
+      "notes": null,
+      "created_at": "2026-09-07T19:40:28.091628+00:00"
+    }
+  },
+  {
+    "model": "App1.inventorymovement",
+    "pk": "975326a7-a295-4441-9688-e1db16d80763",
+    "fields": {
+      "product": "f7de47b6-2776-4fbc-8d1d-8e3e88154b63",
+      "type": "SALE",
+      "quantity": 1,
+      "reference_id": "f497241f-ddf1-4046-ba82-6c137cf9710a",
+      "notes": null,
+      "created_at": "2026-09-07T19:40:28.245367+00:00"
+    }
+  },
+  {
+    "model": "App1.inventorymovement",
+    "pk": "885a7276-5276-4c9b-9883-e7c3499cbda1",
+    "fields": {
+      "product": "220add46-ba52-48d5-9b81-2510bf6ead60",
+      "type": "PURCHASE",
+      "quantity": 12,
+      "reference_id": "c66be5e5-2be3-40b7-934b-3a916632b728",
+      "notes": null,
+      "created_at": "2026-09-08T05:06:43.238059+00:00"
+    }
+  },
+  {
+    "model": "App1.inventorymovement",
+    "pk": "55374659-064a-4849-9c21-c4cf9688c53f",
+    "fields": {
+      "product": "65f59262-c181-4ca4-9a2a-bafce26a3173",
+      "type": "PURCHASE",
+      "quantity": 50,
+      "reference_id": "42b07ac5-a701-4360-a972-1c00333b05b1",
+      "notes": null,
+      "created_at": "2026-09-08T12:45:12.172621+00:00"
+    }
+  },
+  {
+    "model": "App1.inventorymovement",
+    "pk": "4d01c322-5675-444e-a94d-744ad8c79e28",
+    "fields": {
+      "product": "65f59262-c181-4ca4-9a2a-bafce26a3173",
+      "type": "PURCHASE",
+      "quantity": 50,
+      "reference_id": "42b07ac5-a701-4360-a972-1c00333b05b1",
+      "notes": null,
+      "created_at": "2026-09-10T03:12:25.952579+00:00"
+    }
+  },
+  {
+    "model": "App1.inventorymovement",
+    "pk": "92ce5229-3ceb-4ce8-bd2b-7e5aa143f67b",
+    "fields": {
+      "product": "f8ccbf62-02aa-4d44-acd5-ba683c13d28a",
+      "type": "SALE",
+      "quantity": 1,
+      "reference_id": "8835b80f-6379-4373-ac6e-1c65d472a937",
+      "notes": null,
+      "created_at": "2026-09-22T14:39:55+00:00"
+    }
+  },
+  {
+    "model": "App1.alert",
+    "pk": "890b61b5-27eb-4723-b401-b601c7462750",
+    "fields": {
+      "trolley": "e3178fdf-029c-4fd9-8411-06739012c734",
+      "product": "a46f579e-a779-455c-9c56-c4cde3c09678",
+      "type": "weight_mismatch",
+      "expected_value": "1.0",
+      "actual_value": 980.0,
+      "status": "resolved",
+      "created_at": "2026-09-06T10:17:32.901272+00:00",
+      "resolved_at": "2026-09-06T10:33:53.373551+00:00"
+    }
+  },
+  {
+    "model": "App1.alert",
+    "pk": "93e79ea0-aa51-492f-808e-3751aa1528f5",
+    "fields": {
+      "trolley": "2e296219-10bd-4ff9-93de-ead8bba10088",
+      "product": null,
+      "type": "unregistered_item",
+      "expected_value": null,
+      "actual_value": "RFID-UNKNOWN-999",
+      "status": "resolved",
+      "created_at": "2026-09-07T18:38:10.607270+00:00",
+      "resolved_at": "2026-09-08T15:27:43.544000+00:00"
+    }
+  },
+  {
+    "model": "App1.alert",
+    "pk": "e0ab98aa-42ae-483d-bf62-3ffc39e0a7b0",
+    "fields": {
+      "trolley": "2e296219-10bd-4ff9-93de-ead8bba10088",
+      "product": "f7de47b6-2776-4fbc-8d1d-8e3e88154b63",
+      "type": "weight_mismatch",
+      "expected_value": "1.0",
+      "actual_value": 1.3,
+      "status": "resolved",
+      "created_at": "2026-09-07T18:19:34.900973+00:00",
+      "resolved_at": "2026-09-08T15:27:46.843000+00:00"
+    }
+  },
+  {
+    "model": "App1.alert",
+    "pk": "7430a442-2d00-48d6-a142-18d20c0c53e7",
+    "fields": {
+      "trolley": "2e296219-10bd-4ff9-93de-ead8bba10088",
+      "product": "f7de47b6-2776-4fbc-8d1d-8e3e88154b63",
+      "type": "weight_mismatch",
+      "expected_value": "1.0",
+      "actual_value": 1.3,
+      "status": "resolved",
+      "created_at": "2026-09-07T08:08:50.724181+00:00",
+      "resolved_at": "2026-09-08T15:27:48.338000+00:00"
+    }
+  },
+  {
+    "model": "App1.alert",
+    "pk": "cc0e0b69-03c9-4a5c-b6f8-9bdfd728a0da",
+    "fields": {
+      "trolley": "2e296219-10bd-4ff9-93de-ead8bba10088",
+      "product": "f7de47b6-2776-4fbc-8d1d-8e3e88154b63",
+      "type": "weight_mismatch",
+      "expected_value": "1.0",
+      "actual_value": 1.3,
+      "status": "resolved",
+      "created_at": "2026-09-07T08:01:21.333698+00:00",
+      "resolved_at": "2026-09-08T15:27:49.565000+00:00"
+    }
+  },
+  {
+    "model": "App1.alert",
+    "pk": "71e0c3a7-398d-4f99-a122-e23699b5240a",
+    "fields": {
+      "trolley": "2e296219-10bd-4ff9-93de-ead8bba10088",
+      "product": "f7de47b6-2776-4fbc-8d1d-8e3e88154b63",
+      "type": "weight_mismatch",
+      "expected_value": "1.0",
+      "actual_value": 1.3,
+      "status": "resolved",
+      "created_at": "2026-09-07T07:59:21.344400+00:00",
+      "resolved_at": "2026-09-08T15:27:51.105000+00:00"
+    }
+  },
+  {
+    "model": "App1.alert",
+    "pk": "8377e96a-5609-4c2b-ba24-60b2706add2e",
+    "fields": {
+      "trolley": "e3178fdf-029c-4fd9-8411-06739012c734",
+      "product": "8c626d74-e170-4619-b139-b7c05f620eda",
+      "type": "weight_mismatch",
+      "expected_value": "0.9",
+      "actual_value": 1.0,
+      "status": "resolved",
+      "created_at": "2026-09-06T13:27:22.846338+00:00",
+      "resolved_at": "2026-09-08T15:27:53.094000+00:00"
+    }
+  },
+  {
+    "model": "App1.alert",
+    "pk": "b1da313e-1718-4179-b522-54bb2fded5e4",
+    "fields": {
+      "trolley": "2e296219-10bd-4ff9-93de-ead8bba10088",
+      "product": "f7de47b6-2776-4fbc-8d1d-8e3e88154b63",
+      "type": "weight_mismatch",
+      "expected_value": "1.0",
+      "actual_value": 1.3,
+      "status": "resolved",
+      "created_at": "2026-09-09T08:09:38.069625+00:00",
+      "resolved_at": "2026-09-09T09:05:10.774000+00:00"
+    }
+  },
+  {
+    "model": "App1.alert",
+    "pk": "bc72c6d7-8f57-5363-a2b2-6f9dd617e033",
+    "fields": {
+      "trolley": "2e296219-10bd-4ff9-93de-ead8bba10088",
+      "product": "f8ccbf62-02aa-4d44-acd5-ba683c13d28a",
+      "type": "weight_mismatch",
+      "expected_value": "0.4",
+      "actual_value": 0.5,
+      "status": "active",
+      "created_at": "2026-09-22T13:11:31+00:00",
+      "resolved_at": null
+    }
+  },
+  {
+    "model": "App1.alert",
+    "pk": "6fa83cc4-9e7a-5ee2-87b3-4ea712d53e1a",
+    "fields": {
+      "trolley": "2e296219-10bd-4ff9-93de-ead8bba10088",
+      "product": null,
+      "type": "unregistered_item",
+      "expected_value": null,
+      "actual_value": "RFID-UNKNOWN-999",
+      "status": "active",
+      "created_at": "2026-09-22T13:56:21+00:00",
+      "resolved_at": null
+    }
+  }
+]

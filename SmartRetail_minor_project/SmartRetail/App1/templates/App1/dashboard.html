@@ -1,0 +1,320 @@
+{% extends "App1/base.html" %}
+{% block content %}
+
+{% if page == "dashboard" %}
+  <div class="page-head">
+    <div><div class="eyebrow">STORE OVERVIEW</div><h1>Good day, Store Admin</h1><p>Your retail operations at a glance.</p></div>
+    <a class="primary" href="/?page=products#product-form">＋ Add Product</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="stat-icon">₹</div><div><span>Total revenue</span><strong>{{ currency_symbol }}{{ revenue|floatformat:0 }}</strong><small>All completed transactions</small></div></div>
+    <div class="stat"><div class="stat-icon">↗</div><div><span>Today's sales</span><strong>{{ currency_symbol }}{{ today_revenue|floatformat:0 }}</strong><small>Completed today</small></div></div>
+    <div class="stat"><div class="stat-icon">◉</div><div><span>Active trolleys</span><strong>{{ active_trolley_count }}</strong><small>Currently shopping</small></div></div>
+    <div class="stat"><div class="stat-icon">!</div><div><span>Needs attention</span><strong>{{ low_products.count|add:out_products.count|add:active_alerts.count }}</strong><small>Low stock, empty stock or alerts</small></div></div>
+  </div>
+  <div class="dashboard-grid">
+    <div class="panel flush">
+      <div class="panel-head"><div><h3>Recent transactions</h3><p>Latest smart-trolley checkouts</p></div><a class="link" href="/?page=transactions">View all →</a></div>
+      <div class="table-wrap"><table><thead><tr><th>Transaction</th><th>Trolley</th><th>Items</th><th>Total</th><th>Payment</th><th>Status</th></tr></thead><tbody>
+      {% for sale in recent_transactions %}
+        <tr><td><b>#{{ sale.pk|slice:":8" }}</b><small>{{ sale.created_at|date:"d M Y, H:i" }}</small></td><td>{{ sale.trolley.trolley_number }}</td><td>{{ sale.items.count }}</td><td><strong>{{ currency_symbol }}{{ sale.total_amount|floatformat:2 }}</strong></td><td>{{ sale.get_payment_method_display }}</td><td><span class="tag green">Completed</span></td></tr>
+      {% empty %}<tr><td colspan="6"><div class="empty-state">No transactions recorded yet.</div></td></tr>{% endfor %}
+      </tbody></table></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><div><h3>Inventory watch</h3><p>Products to replenish</p></div><a class="link" href="/?page=inventory">Inventory →</a></div>
+      <div class="watch-list">
+        {% for product in low_products|slice:":4" %}
+          <div class="watch-row"><span class="watch-dot amber"></span><div><b>{{ product.name }}</b><small>{{ product.current_stock }} left · minimum {{ product.minimum_stock }}</small></div><span class="tag amber">Low</span></div>
+        {% endfor %}
+        {% for product in out_products|slice:":3" %}
+          <div class="watch-row"><span class="watch-dot red"></span><div><b>{{ product.name }}</b><small>Replenishment required</small></div><span class="tag red">Out</span></div>
+        {% endfor %}
+        {% if not low_products and not out_products %}<div class="empty-state">All products are above their minimum stock levels.</div>{% endif %}
+      </div>
+    </div>
+  </div>
+  <div class="panel flush">
+    <div class="panel-head"><div><h3>Live trolleys</h3><p>Current in-store status</p></div><a class="link" href="/?page=live-store">Open live store →</a></div>
+    <div class="trolley-grid">
+      {% for trolley in trolleys %}
+        <a class="trolley-card" href="/?page=live-store&trolley={{ trolley.pk }}">
+          <span class="state {{ trolley.status }}">{{ trolley.get_status_display }}</span>
+          <b>{{ trolley.trolley_number }}</b><small>{{ trolley.item_count }} item{{ trolley.item_count|pluralize }} · {{ currency_symbol }}{{ trolley.cart_total|default:0|floatformat:2 }}</small>
+        </a>
+      {% empty %}<div class="empty-state">No smart trolleys are registered.</div>{% endfor %}
+    </div>
+  </div>
+
+{% elif page == "live-store" %}
+  <div class="page-head"><div><div class="eyebrow">IN-STORE OPERATIONS</div><h1>Live Store</h1><p>Monitor active smart trolleys and their carts.</p></div></div>
+  <div class="live-layout">
+    <div class="panel">
+      <div class="panel-head"><div><h3>Smart trolleys</h3><p>Select a trolley to review its cart</p></div></div>
+      <div class="trolley-list">
+      {% for trolley in trolleys %}
+        <a class="trolley-select{% if selected_trolley.pk == trolley.pk %} selected{% endif %}" href="/?page=live-store&trolley={{ trolley.pk }}">
+          <span class="state {{ trolley.status }}">{{ trolley.get_status_display }}</span>
+          <b>{{ trolley.trolley_number }}</b><small>{{ trolley.item_count }} items</small>
+        </a>
+      {% empty %}<div class="empty-state">Register trolleys in Django admin to start.</div>{% endfor %}
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><div><h3>{% if selected_trolley %}{{ selected_trolley.trolley_number }} cart{% else %}Cart details{% endif %}</h3><p>Current cart contents and checkout</p></div>
+        {% if selected_trolley and cart_items %}
+          <form class="checkout-form" method="post" action="{% url 'checkout' selected_trolley.pk %}">
+            {% csrf_token %}
+            <label class="sr-only" for="checkout-payment-method">Payment method</label>
+            <select id="checkout-payment-method" name="payment_method" required>
+              <option value="" selected disabled>Select payment method</option>
+              {% for method_value, method_label in payment_methods %}<option value="{{ method_value }}">{{ method_label }}</option>{% endfor %}
+            </select>
+            <button class="primary" type="submit">Complete checkout</button>
+          </form>
+        {% endif %}
+      </div>
+      {% if selected_trolley %}
+        <div class="table-wrap"><table><thead><tr><th>Product</th><th>Unit price</th><th>Qty</th><th>Total</th><th>Check</th></tr></thead><tbody>
+        {% for item in cart_items %}<tr><td><b>{{ item.product.name }}</b><small>{{ item.product.category }}</small></td><td>{{ currency_symbol }}{{ item.product.price|floatformat:2 }}</td><td>{{ item.quantity }}</td><td><strong>{{ currency_symbol }}{{ item.line_total|floatformat:2 }}</strong></td><td>{% if item.verified %}<span class="tag green">Verified</span>{% else %}<span class="tag amber">Review</span>{% endif %}</td></tr>
+        {% empty %}<tr><td colspan="5"><div class="empty-state">This trolley has no items.</div></td></tr>{% endfor %}
+        </tbody></table></div>
+        <div class="cart-total"><span>Cart total</span><b>{{ currency_symbol }}{{ selected_trolley.cart_total|default:0|floatformat:2 }}</b></div>
+        <div class="panel-subsection"><h3>Add item to trolley</h3><p>Select a product and quantity to add it to this trolley's cart.</p>
+          <form method="post" action="{% url 'cart-item-add' %}">{% csrf_token %}
+            <input type="hidden" name="trolley" value="{{ selected_trolley.pk }}">
+            <div class="form-grid"><label>Product{{ cart_item_form.product }}</label><label>Quantity{{ cart_item_form.quantity }}</label></div>
+            <button class="primary" type="submit">＋ Add to cart</button>
+          </form>
+        </div>
+      {% else %}<div class="empty-state">No trolley is available. Register one in Django admin.</div>{% endif %}
+    </div>
+  </div>
+
+{% elif page == "products" %}
+  <div class="page-head"><div><div class="eyebrow">CATALOG</div><h1>Products</h1><p>Manage products, RFID mapping, pricing and stock thresholds.</p></div><a class="primary" href="#product-form">＋ Add Product</a></div>
+  <div class="panel flush">
+    <div class="panel-head"><div><h3>Product catalog</h3><p>{{ product_list.count }} matching product{{ product_list.count|pluralize }}</p></div>
+      {% if product_query %}<a class="link" href="/?page=products">Clear search</a>{% endif %}
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>Product</th><th>RFID</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+    {% for product in product_list %}
+      <tr><td><b>{{ product.name }}</b><small>{{ product.pk|slice:":8" }} · {{ product.unit_weight|default_if_none:"—" }} kg</small></td>
+        <td><code>{{ product.rfid_tag|default:"Not assigned" }}</code></td><td>{{ product.category|default:"—" }}</td>
+        <td><strong>{{ currency_symbol }}{{ product.price|floatformat:2 }}</strong></td><td>{{ product.current_stock }}</td>
+        <td><span class="tag {% if product.stock_state == 'healthy' %}green{% elif product.stock_state == 'low' %}amber{% else %}red{% endif %}">{{ product.stock_state|title }}</span></td>
+        <td class="actions"><a class="text-edit" href="/?page=products&edit={{ product.pk }}#product-form">Edit</a>
+          <form method="post" action="{% url 'product-delete' product.pk %}">{% csrf_token %}<button class="text-danger" type="submit">Remove</button></form></td></tr>
+    {% empty %}<tr><td colspan="7"><div class="empty-state">No products found. Add your first product below.</div></td></tr>{% endfor %}
+    </tbody></table></div>
+  </div>
+  <div class="panel" id="product-form">
+    <div class="panel-head"><div><h3>{% if editing_product %}Edit product{% else %}Add a product{% endif %}</h3><p>Product details and inventory thresholds</p></div></div>
+    <form method="post" action="{% if editing_product %}{% url 'product-update' editing_product.pk %}{% else %}{% url 'product-create' %}{% endif %}">{% csrf_token %}
+      <div class="form-grid">{% for field in product_form %}<label>{{ field.label }}{{ field }}{% if field.errors %}<small class="field-error">{{ field.errors|join:", " }}</small>{% endif %}</label>{% endfor %}</div>
+      <div class="form-actions"><button class="primary" type="submit">{% if editing_product %}Save changes{% else %}Create product{% endif %}</button>{% if editing_product %}<a class="ghost" href="/?page=products#product-form">Cancel</a>{% endif %}</div>
+    </form>
+  </div>
+
+{% elif page == "inventory" %}
+  <div class="page-head"><div><div class="eyebrow">STOCK CONTROL</div><h1>Inventory</h1><p>Know what is available now and what needs replenishment.</p></div><a class="ghost" href="/?page=stock-orders">⇄ Manage orders</a></div>
+  <div class="stats compact">
+    <div class="stat"><div class="stat-icon">▣</div><div><span>Total SKUs</span><strong>{{ total_skus }}</strong><small>Active products</small></div></div>
+    <div class="stat"><div class="stat-icon">✓</div><div><span>Healthy</span><strong>{{ healthy_count }}</strong><small>Normal level</small></div></div>
+    <div class="stat"><div class="stat-icon">!</div><div><span>Low stock</span><strong>{{ low_products.count }}</strong><small>Replenish soon</small></div></div>
+    <div class="stat"><div class="stat-icon">×</div><div><span>Out of stock</span><strong>{{ out_products.count }}</strong><small>Replenish now</small></div></div>
+  </div>
+  <div class="panel flush"><div class="panel-head"><div><h3>Inventory levels</h3><p>Current quantity against minimum stock</p></div></div>
+    <div class="table-wrap"><table><thead><tr><th>Product</th><th>Current stock</th><th>Minimum</th><th>Supplier</th><th>Status</th><th></th></tr></thead><tbody>
+    {% for product in products %}<tr><td><b>{{ product.name }}</b><small>{{ product.category }}</small></td><td><strong>{{ product.current_stock }}</strong></td><td>{{ product.minimum_stock }}</td><td>{{ product.supplier|default:"—" }}</td>
+      <td><span class="tag {% if product.stock_state == 'healthy' %}green{% elif product.stock_state == 'low' %}amber{% else %}red{% endif %}">{{ product.stock_state|title }}</span></td>
+      <td>{% if product.stock_state != "healthy" %}<a class="link" href="/?page=stock-orders#new-order">Replenish →</a>{% endif %}</td></tr>
+    {% empty %}<tr><td colspan="6"><div class="empty-state">No products in inventory.</div></td></tr>{% endfor %}
+    </tbody></table></div>
+  </div>
+  <div class="panel flush"><div class="panel-head"><div><h3>Recent movements</h3><p>Stock changes from purchases and checkouts</p></div></div>
+    <div class="table-wrap"><table><thead><tr><th>Product</th><th>Type</th><th>Quantity</th><th>Reference</th><th>Date</th></tr></thead><tbody>
+    {% for movement in movements|slice:":12" %}<tr><td><b>{{ movement.product.name }}</b></td><td>{{ movement.get_type_display }}</td><td>{% if movement.type == "PURCHASE" %}+{% else %}−{% endif %}{{ movement.quantity }}</td><td>{{ movement.reference_id|default:"—" }}</td><td>{{ movement.created_at|date:"d M Y, H:i" }}</td></tr>
+    {% empty %}<tr><td colspan="5"><div class="empty-state">No inventory movement history.</div></td></tr>{% endfor %}
+    </tbody></table></div>
+  </div>
+
+{% elif page == "stock-orders" %}
+  <div class="page-head"><div><div class="eyebrow">PROCUREMENT</div><h1>Stock Orders</h1><p>Create purchase orders and record incoming stock.</p></div><a class="primary" href="#new-order">＋ New order</a></div>
+  <div class="order-summary"><div><span>Open orders</span><b>{{ open_order_count }}</b></div><div><span>Units received</span><b>{{ units_received }}</b></div><div><span>Products</span><b>{{ total_skus }}</b></div></div>
+  <div class="panel flush"><div class="panel-head"><div><h3>Purchase orders</h3><p>Receive stock to update inventory automatically.</p></div></div>
+    <div class="table-wrap"><table><thead><tr><th>Order</th><th>Supplier</th><th>Product</th><th>Ordered</th><th>Received</th><th>Status</th><th>Receive stock</th></tr></thead><tbody>
+    {% for order in orders %}{% for item in order.items.all %}
+      <tr><td><b>#{{ order.pk|slice:":8" }}</b><small>{{ order.order_date|date:"d M Y" }}{% if order.expected_date %} · due {{ order.expected_date|date:"d M" }}{% endif %}</small></td>
+      <td>{{ order.supplier }}</td><td>{{ item.product.name }}</td><td>{{ item.quantity_ordered }}</td><td>{{ item.quantity_received }}</td>
+      <td><span class="tag {% if order.status == 'received' %}green{% else %}amber{% endif %}">{{ order.get_status_display }}</span></td>
+      <td>{% if item.quantity_remaining %}<form class="inline-receive" method="post" action="{% url 'receive-stock' order.pk %}">{% csrf_token %}<input type="hidden" name="item_id" value="{{ item.pk }}"><input class="form-control" type="number" name="quantity_received" min="1" max="{{ item.quantity_remaining }}" placeholder="Qty" required><button class="small-action" type="submit">Receive</button></form>{% else %}<span class="muted">Complete</span>{% endif %}</td></tr>
+    {% endfor %}{% empty %}<tr><td colspan="7"><div class="empty-state">No stock orders yet.</div></td></tr>{% endfor %}
+    </tbody></table></div>
+  </div>
+  <div class="panel" id="new-order"><div class="panel-head"><div><h3>Create purchase order</h3><p>Choose the product and quantity expected from the supplier.</p></div></div>
+    <form method="post" action="{% url 'stock-order-create' %}">{% csrf_token %}
+      <div class="form-grid"><label>Supplier{{ stock_order_form.supplier }}</label><label>Product{{ stock_order_form.product }}</label><label>Quantity{{ stock_order_form.quantity }}</label><label>Expected arrival{{ stock_order_form.expected_date }}</label><label>Unit purchase price{{ stock_order_form.purchase_price }}</label></div>
+      <button class="primary" type="submit">Create order</button>
+    </form>
+  </div>
+
+{% elif page == "transactions" %}
+  <div class="page-head"><div><div class="eyebrow">SALES</div><h1>Transactions</h1><p>Completed checkout history from smart trolleys.</p></div></div>
+  <div class="stats compact"><div class="stat"><div class="stat-icon">₹</div><div><span>Revenue</span><strong>{{ currency_symbol }}{{ revenue|floatformat:0 }}</strong><small>All time</small></div></div><div class="stat"><div class="stat-icon">▣</div><div><span>Completed sales</span><strong>{{ transactions.count }}</strong><small>Recorded transactions</small></div></div><div class="stat"><div class="stat-icon">↗</div><div><span>Today's revenue</span><strong>{{ currency_symbol }}{{ today_revenue|floatformat:0 }}</strong><small>Today</small></div></div></div>
+  <div class="panel flush"><div class="table-wrap"><table><thead><tr><th>Transaction</th><th>Trolley</th><th>Items</th><th>Total</th><th>Payment type</th><th>Time</th><th>Status</th></tr></thead><tbody>
+    {% for sale in transactions %}<tr><td><b>#{{ sale.pk|slice:":8" }}</b></td><td>{{ sale.trolley.trolley_number }}</td><td>{{ sale.items.count }}</td><td><strong>{{ currency_symbol }}{{ sale.total_amount|floatformat:2 }}</strong></td><td>{{ sale.get_payment_method_display }}</td><td>{{ sale.created_at|date:"d M Y, H:i" }}</td><td><span class="tag green">{{ sale.payment_status|title }}</span></td></tr>
+    {% empty %}<tr><td colspan="7"><div class="empty-state">No completed transactions yet.</div></td></tr>{% endfor %}
+  </tbody></table></div></div>
+
+{% elif page == "guardian" %}
+  <div class="page-head"><div><div class="eyebrow">STORE SAFETY</div><h1>Retail Guardian</h1><p>Review trolley verification events and resolve exceptions.</p></div></div>
+  <div class="stats compact"><div class="stat"><div class="stat-icon">!</div><div><span>Active alerts</span><strong>{{ active_alerts.count }}</strong><small>Require review</small></div></div><div class="stat"><div class="stat-icon">◉</div><div><span>Shopping trolleys</span><strong>{{ active_trolley_count }}</strong><small>Currently in use</small></div></div><div class="stat"><div class="stat-icon">✓</div><div><span>Resolved alerts</span><strong>{{ resolved_alert_count }}</strong><small>Reviewed events</small></div></div></div>
+  <div class="panel flush"><div class="panel-head"><div><h3>Verification alerts</h3><p>Weight mismatch and RFID exceptions from smart trolleys</p></div></div>
+    <div class="table-wrap"><table><thead><tr><th>Issue</th><th>Trolley</th><th>Product / RFID</th><th>Expected</th><th>Actual</th><th>Date</th><th>Status</th><th></th></tr></thead><tbody>
+    {% for alert in alerts %}<tr><td><b>{{ alert.type|cut:"_"|title }}</b></td><td>{{ alert.trolley.trolley_number|default:"—" }}</td><td>{{ alert.product.name|default:"Unregistered item" }}</td><td>{{ alert.expected_value|default:"—" }}</td><td>{{ alert.actual_value|default:"—" }}</td><td>{{ alert.created_at|date:"d M Y, H:i" }}</td><td><span class="tag {% if alert.status == 'resolved' %}green{% else %}red{% endif %}">{{ alert.status|title }}</span></td>
+      <td>{% if alert.status != "resolved" %}<form method="post" action="{% url 'alert-resolve' alert.pk %}">{% csrf_token %}<button class="small-action" type="submit">Resolve</button></form>{% endif %}</td></tr>
+    {% empty %}<tr><td colspan="8"><div class="empty-state">No guardian alerts recorded.</div></td></tr>{% endfor %}
+    </tbody></table></div>
+  </div>
+
+{% elif page == "ai-insights" %}
+  <div class="page-head"><div><div class="eyebrow">SMART ANALYTICS</div><h1>AI Insights</h1><p>Sales performance, transaction types and forecasts at a glance.</p></div></div>
+  <div class="sales-dashboard panel">
+    <div class="sales-dashboard-head">
+      <div><h2>Sales dashboard</h2><p>{{ sales_analytics.period_label }} · {{ sales_analytics.transaction_count }} transactions</p></div>
+      <nav class="sales-period-tabs" aria-label="Sales chart period">
+        {% for period_key, period_name in sales_period_options.items %}
+          <a href="/?page=ai-insights&amp;period={{ period_key }}"{% if sales_analytics.period == period_key %} class="active" aria-current="page"{% endif %}>{{ period_key|title }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+    <div class="sales-dashboard-metrics">
+      <div><span>Sales revenue</span><strong>{{ currency_symbol }}{{ sales_analytics.revenue|floatformat:2 }}</strong></div>
+      <div><span>Transactions</span><strong>{{ sales_analytics.transaction_count }}</strong></div>
+      <div><span>Average transaction</span><strong>{{ currency_symbol }}{{ sales_analytics.average_transaction|floatformat:2 }}</strong></div>
+    </div>
+    <div class="sales-chart-heading"><h3>Sales over time</h3><span>Hover over a bar for its sales and transaction count</span></div>
+    <div class="sales-chart" role="img" aria-label="Sales revenue chart for {{ sales_analytics.period_label }}">
+      {% for bucket in sales_analytics.buckets %}
+        <div class="sales-chart-column" title="{{ bucket.date_label }}: {{ currency_symbol }}{{ bucket.revenue|floatformat:2 }} · {{ bucket.transaction_count }} transaction{{ bucket.transaction_count|pluralize }}">
+          <div class="sales-chart-bar-area"><i{% if bucket.bar_height %} style="height:{{ bucket.bar_height }}%"{% endif %}></i></div>
+          <span>{{ bucket.label }}</span>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="panel sales-breakdown">
+    <div class="panel-head"><div><h3>Transactions by payment type</h3><p>Transaction count and sales value for {{ sales_analytics.period_label|lower }}</p></div></div>
+    <div class="payment-method-dashboard">
+      <div class="payment-method-pie" role="img" aria-label="Transactions by payment type pie chart" style="background:{{ sales_analytics.payment_pie_style }}"></div>
+      <div class="table-wrap"><table><thead><tr><th>Payment type</th><th>Transactions</th><th>Share</th><th>Sales value</th></tr></thead><tbody>
+        {% for item in sales_analytics.payment_methods %}
+          <tr>
+            <td><span class="payment-method-name"><i style="background:{{ item.color }}"></i><b>{{ item.label }}</b></span></td>
+            <td>{{ item.transaction_count }}</td>
+            <td>{{ item.share|floatformat:1 }}%</td>
+            <td><strong>{{ currency_symbol }}{{ item.revenue|floatformat:2 }}</strong></td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="4"><div class="empty-state">No transactions in this period.</div></td></tr>
+        {% endfor %}
+      </tbody></table></div>
+    </div>
+  </div>
+  <div class="panel top-sales-panel">
+    <div class="panel-head"><div><h3>Top-selling products &amp; categories</h3><p>Based on transaction items for {{ sales_analytics.period_label|lower }}</p></div></div>
+    <div class="top-sales-grid">
+      <section>
+        <h4>Products · units sold</h4>
+        {% for item in sales_analytics.top_products %}
+          <div class="top-sales-row">
+            <div class="top-sales-meta"><b>{{ item.name }}</b><span>{{ item.units }} units · {{ item.transaction_count }} transaction{{ item.transaction_count|pluralize }} · {{ currency_symbol }}{{ item.revenue|floatformat:2 }}</span></div>
+            <div class="top-sales-track"><i style="width:{{ item.bar_width }}%"></i></div>
+          </div>
+        {% empty %}
+          <div class="empty-state">No product sales recorded in this period.</div>
+        {% endfor %}
+      </section>
+      <section>
+        <h4>Categories · sales revenue</h4>
+        {% for item in sales_analytics.category_sales %}
+          <div class="top-sales-row">
+            <div class="top-sales-meta"><b>{{ item.name }}</b><span>{{ item.units }} units · {{ item.transaction_count }} transaction{{ item.transaction_count|pluralize }} · {{ currency_symbol }}{{ item.revenue|floatformat:2 }}</span></div>
+            <div class="top-sales-track category"><i style="width:{{ item.bar_width }}%"></i></div>
+          </div>
+        {% empty %}
+          <div class="empty-state">No category sales recorded in this period.</div>
+        {% endfor %}
+      </section>
+    </div>
+  </div>
+  <div class="insight-grid">
+    <div class="insight-card purple"><span class="insight-mark">✦</span><div class="eyebrow">INVENTORY ACTION</div><h3>{{ low_products.count|add:out_products.count }} products need attention</h3><p>Prioritize restocking items at or below their configured minimum. Check stock orders before placing duplicates.</p><a href="/?page=inventory">Review inventory →</a></div>
+    <div class="insight-card blue"><span class="insight-mark">↗</span><div class="eyebrow">SALES PERFORMANCE</div><h3>{{ currency_symbol }}{{ revenue|floatformat:0 }} total sales</h3><p>{{ transactions.count }} completed checkouts have been recorded. Compare daily totals to understand store demand.</p><a href="/?page=transactions">Explore transactions →</a></div>
+    <div class="insight-card amber"><span class="insight-mark">◉</span><div class="eyebrow">STORE OPERATIONS</div><h3>{{ active_alerts.count }} open guardian alert{{ active_alerts.count|pluralize }}</h3><p>Review unresolved trolley events to keep RFID and weight verification accurate.</p><a href="/?page=guardian">Open Retail Guardian →</a></div>
+  </div>
+  <div class="panel"><div class="panel-head"><div><h3>Recommendations</h3><p>Based on live inventory and operational records</p></div></div>
+    <div class="recommendation-list"><div><b>Replenishment</b><span>Review low and out-of-stock products before the next purchasing cycle.</span></div><div><b>Verification</b><span>Resolve active alerts and confirm trolley status with store staff.</span></div><div><b>Data quality</b><span>Keep RFID tags, unit weights and minimum stock levels complete in the product catalog.</span></div></div>
+  </div>
+  <div class="panel sales-forecast">
+    <div class="panel-head">
+      <div><h3>7-day sales forecast</h3><p>Linear regression trained on the last 28 completed days of sales</p></div>
+      {% if sales_forecast %}<div class="sales-forecast-total"><span>Estimated total</span><strong>{{ currency_symbol }}{{ sales_forecast.total|floatformat:2 }}</strong></div>{% endif %}
+    </div>
+    {% if sales_forecast %}
+      <div class="sales-forecast-days">
+        {% for day in sales_forecast.days %}
+          <div class="sales-forecast-day">
+            <span>{{ day.date|date:"D, d M" }}</span>
+            <div class="sales-forecast-track"><i style="width:{{ day.bar_width }}%"></i></div>
+            <b>{{ currency_symbol }}{{ day.revenue|floatformat:2 }}</b>
+          </div>
+        {% endfor %}
+      </div>
+      <p class="sales-forecast-note">Estimate only; the model uses {{ sales_forecast.sale_days }} sales days in its 28-day training window.</p>
+    {% else %}
+      <div class="sales-forecast-empty">Not enough recent sales data for a reliable forecast. The model needs at least 5 sales days in the last 28 days, including one in the last 7 days.</div>
+    {% endif %}
+  </div>
+
+{% elif page == "notifications" %}
+  <div class="page-head"><div><div class="eyebrow">ACTIVITY CENTER</div><h1>Notifications</h1><p>Low stock, trolley alerts and purchase order activity.</p></div>
+    {% if notifications_unread %}<form method="post" action="{% url 'notifications-read' %}">{% csrf_token %}<button class="ghost" type="submit">Mark all read</button></form>{% endif %}
+  </div>
+  <div class="panel"><div class="panel-head"><div><h3>Recent activity</h3><p>{{ notification_count }} current notification{{ notification_count|pluralize }}</p></div></div>
+    <div class="notification-list">{% for notification in notifications %}<div class="notification-row"><span class="watch-dot {{ notification.kind }}"></span><div><b>{{ notification.title }}</b><small>{{ notification.detail }}</small></div><time>{{ notification.date|date:"d M, H:i" }}</time></div>
+    {% empty %}<div class="empty-state">You're all caught up. No current notifications.</div>{% endfor %}</div>
+  </div>
+
+{% elif page == "settings" %}
+  <div class="page-head"><div><div class="eyebrow">CONFIGURATION</div><h1>Settings</h1><p>Manage store identity, alerts and trolley operations.</p></div></div>
+  <div class="panel"><div class="panel-head"><div><h3>Store preferences</h3><p>These settings are stored in the Django database.</p></div></div>
+    <form method="post" action="{% url 'settings-save' %}">{% csrf_token %}
+      <div class="form-grid"><label>Store name{{ settings_form.store_name }}</label><label>Store ID{{ settings_form.store_id }}</label><label>Currency{{ settings_form.currency }}</label><label>Default minimum stock{{ settings_form.default_minimum_stock }}</label><label>Opening time{{ settings_form.opening_time }}</label><label>Closing time{{ settings_form.closing_time }}</label></div>
+      <div class="setting-row"><div><b>Low-stock notifications</b><span>Show warnings when stock reaches the minimum level.</span></div>{{ settings_form.low_stock_alerts }}</div>
+      <div class="setting-row"><div><b>Require trolley verification</b><span>Keep weight verification enabled for RFID scan events.</span></div>{{ settings_form.require_verification }}</div>
+      <div class="setting-row"><div><b>Auto-reset after checkout</b><span>Return a trolley to available status when its cart is paid.</span></div>{{ settings_form.auto_reset_trolley }}</div>
+      <div class="form-actions"><button class="primary" type="submit">Save settings</button></div>
+    </form>
+  </div>
+  <div class="panel"><div class="panel-head"><div><h3>System status</h3><p>All application data is served by this Django project.</p></div></div>
+    <div class="setting-row"><div><b>Django web application</b><span>Templates, forms and business logic</span></div><span class="tag green">Online</span></div>
+    <div class="setting-row"><div><b>SQLite database</b><span>Managed with Django ORM and migrations</span></div><span class="tag green">Online</span></div>
+   <div class="setting-row"><div><b>MQTT broker</b><span>No broker or hardware bridge is connected in this local demo.</span></div><span class="tag amber">Not configured</span></div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><div><h3>Demo device simulator</h3><p>Try a simulated RFID and weight scan without physical hardware.</p></div><span class="tag green">Ready</span></div>
+    <p class="device-simulator-info">This runs the same weight-verification logic as the device API, but it does not connect to or publish through MQTT.</p>
+    <form class="form-grid device-simulator-form" method="post" action="{% url 'device-simulator-scan' %}">
+      {% csrf_token %}
+      <label>Trolley{{ device_simulator_form.trolley }}</label>
+      <label>Product to scan{{ device_simulator_form.product }}<small>{{ device_simulator_form.product.help_text }}</small></label>
+      <label>Quantity{{ device_simulator_form.quantity }}</label>
+      <label>Actual weight (kg){{ device_simulator_form.actual_weight }}<small>{{ device_simulator_form.actual_weight.help_text }}</small></label>
+      <button class="primary" type="submit">Simulate device scan</button>
+    </form>
+  </div>
+{% endif %}
+
+{% endblock %}
